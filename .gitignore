@@ -11,3 +11,4 @@ config.status
 *.trs
 *.log
 BUGS
+/tmp/
