@@ -1,5 +1,5 @@
-./../../src/tnef --help
-./../../src/tnef: [options] [FILE]
+tnef --help
+tnef: [options] [FILE]
 -f FILE,--file=FILE     	Use FILE as input ('-' == stdin)
 -C DIR, --directory=DIR 	Unpack files into DIR
 -x SIZE --maxsize=SIZE  	Limit maximum size of extracted archive (bytes)
@@ -31,8 +31,8 @@ If FILE is not specified standard input is used
 
 Report bugs to <verdammelt@gmail.com>
 
-./../../src/tnef -h
-./../../src/tnef: [options] [FILE]
+tnef -h
+tnef: [options] [FILE]
 -f FILE,--file=FILE     	Use FILE as input ('-' == stdin)
 -C DIR, --directory=DIR 	Unpack files into DIR
 -x SIZE --maxsize=SIZE  	Limit maximum size of extracted archive (bytes)

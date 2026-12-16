@@ -172,5 +172,5 @@ TNEF Key: 408f
 	#0 [len: 4] = -1
 (MAPI) MAPI_LANGUAGE <3a0c> [type: MAPI unicode-string (null terminated) <001f>] [num_values = 1] = 
 	#0 [len: 10] = 'EnUs'
-WRITING	|	example.dat	|	./unicode-mapi-attr.dir/example.dat
-WRITING	|	unicode-mapi-attr-body.html	|	./unicode-mapi-attr.dir/unicode-mapi-attr-body.html
+WRITING	|	example.dat	|	unicode-mapi-attr.dir/example.dat
+WRITING	|	unicode-mapi-attr-body.html	|	unicode-mapi-attr.dir/unicode-mapi-attr-body.html

@@ -46,3 +46,9 @@ mapi_types.c mapi_types.h: mapi-types.data mkdata.awk
 mapi_names.c mapi_names.h: mapi-names.data mkdata.awk
 	$(SHELL) -c 'TAG=mapi_name $(AWK) -f $(srcdir)/mkdata.awk \
 			$(srcdir)/mapi-names.data'
+
+# BUILT_OBJS are compiled by the implicit rule, so automake does not
+# know to remove their dependency files.
+distclean-local:
+	rm -f $(DEPDIR)/tnef_names.Po $(DEPDIR)/tnef_types.Po	\
+	      $(DEPDIR)/mapi_types.Po $(DEPDIR)/mapi_names.Po

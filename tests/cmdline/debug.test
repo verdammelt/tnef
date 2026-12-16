@@ -2,13 +2,13 @@
 
 . $srcdir/../util.sh
 
-bin=$srcdir/../../src/tnef
+bin=$TNEF
 tnef_file=$srcdir/test.tnef
 
-rm -f $srcdir/AUTHORS
+rm -f AUTHORS
 
-$bin --debug $tnef_file > $srcdir/debug.output 2>&1
+$bin --debug $tnef_file > debug.output 2>&1
 check_test debug
-check_file $srcdir/AUTHORS
-rm -f $srcdir/AUTHORS
+check_file AUTHORS
+rm -f AUTHORS
 

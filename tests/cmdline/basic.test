@@ -2,37 +2,37 @@
 
 . $srcdir/../util.sh
 
-bin=$srcdir/../../src/tnef
+bin=$TNEF
 tnef_file=$srcdir/test.tnef
 
 cleanup () {
-    rm -f $srcdir/AUTHORS
+    rm -f AUTHORS
 }
 
 cleanup
 
 # default argument
-echo $bin $tnef_file > $srcdir/basic.output 
-$bin $tnef_file >> $srcdir/basic.output 2>&1
-check_file $srcdir/AUTHORS
+echo $bin $tnef_file > basic.output 
+$bin $tnef_file >> basic.output 2>&1
+check_file AUTHORS
 cleanup
 
 # stdin
-echo $bin \< $tnef_file >> $srcdir/basic.output
-$bin < $tnef_file >> $srcdir/basic.output 2>&1
-check_file $srcdir/AUTHORS
+echo $bin \< $tnef_file >> basic.output
+$bin < $tnef_file >> basic.output 2>&1
+check_file AUTHORS
 cleanup
 
 # -f
-echo $bin -f $tnef_file >> $srcdir/basic.output
-$bin -f $tnef_file >> $srcdir/basic.output 2>&1
-check_file $srcdir/AUTHORS
+echo $bin -f $tnef_file >> basic.output
+$bin -f $tnef_file >> basic.output 2>&1
+check_file AUTHORS
 cleanup
 
 # --file
-echo $bin -f $tnef_file >> $srcdir/basic.output
-$bin -f $tnef_file >> $srcdir/basic.output 2>&1
-check_file $srcdir/AUTHORS
+echo $bin -f $tnef_file >> basic.output
+$bin -f $tnef_file >> basic.output 2>&1
+check_file AUTHORS
 cleanup
 
 check_test basic

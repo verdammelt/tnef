@@ -12,4 +12,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y autoconf automake
-      - run: autoreconf && ./configure && make check
+      - run: autoreconf && ./configure && make distcheck

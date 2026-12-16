@@ -1,14 +1,14 @@
 #!/bin/sh
 
 . $srcdir/../util.sh
-bin=$srcdir/../../src/tnef
+bin=$TNEF
 tnef_file=$srcdir/../files/datafiles/body.tnef
 
 do_tnef () {
     $bin $* --debug $tnef_file > $$.out 2> $$.err
-    cat $$.out $$.err >> $srcdir/body.output
+    cat $$.out $$.err >> body.output
     rm -f $$.out $$.err
-    echo >> $srcdir/body.output
+    echo >> body.output
 }
 
 cleanup() {

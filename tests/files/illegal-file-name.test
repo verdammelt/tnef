@@ -2,9 +2,9 @@
 
 . "$srcdir/../util.sh"
 
-bin="$srcdir/../../src/tnef"
+bin="$TNEF"
 input="$srcdir/../files/datafiles/illegal-file-name.dat"
-output_dir="$srcdir/illegal-file-name.dir"
+output_dir="illegal-file-name.dir"
 
 cleanup () {
     rm -rf "$output_dir"
@@ -19,14 +19,14 @@ if test ! -f "$input"; then
     exit 77
 fi
 
-if ! "$bin" --directory "$output_dir" "$input" > "$srcdir/illegal-file-name.output" 2>&1; then
-    cat "$srcdir/illegal-file-name.output"
+if ! "$bin" --directory "$output_dir" "$input" > "illegal-file-name.output" 2>&1; then
+    cat "illegal-file-name.output"
     cleanup
     exit 1
 fi
 
-if grep -q 'Illegal byte sequence' "$srcdir/illegal-file-name.output"; then
-    cat "$srcdir/illegal-file-name.output"
+if grep -q 'Illegal byte sequence' "illegal-file-name.output"; then
+    cat "illegal-file-name.output"
     cleanup
     exit 1
 fi
