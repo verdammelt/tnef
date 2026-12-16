@@ -14,7 +14,6 @@ EXTRA_DIST	=	AUTHORS.baseline			\
 			MAPI_ATTACH_DATA_OBJ-body.rtf.baseline	\
 			MAPI_OBJECT.baseline			\
 			MAPI_OBJECT-body.rtf.baseline		\
-			message.rtf.baseline			\
 			missing-filenames.baseline		\
 			missing-filenames-body.rtf.baseline	\
 			multi-name-property.baseline		\
