@@ -9,7 +9,6 @@ EXTRA_DIST	=	help.test help.baseline			\
 			directory.test directory.baseline	\
 			maxsize.test maxsize.baseline		\
 			use-path.test use-path.baseline		\
-			interactive.test interactive.test	\
 			test.tnef AUTHORS.baseline 		\
 			message.html.baseline 			\
 			body-test.html.baseline			\
@@ -28,9 +27,8 @@ TESTS		=	help.test version.test basic.test debug.test 	\
 			body.test mime-types.test			\
 			stdin.test body-pref.test mime-strings.test	\
 			use-path.test
-#			interactive.test
 
-XFAIL_TESTS	=	interactive.test
+XFAIL_TESTS	=
 
 CLEANFILES	=	*.output *.diff
 
