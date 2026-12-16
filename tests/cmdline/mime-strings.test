@@ -9,12 +9,12 @@
 
 . $srcdir/../util.sh
 
-bin=$srcdir/../../src/tnef
+bin=$TNEF
 datadir=$srcdir/../files/datafiles
 
-echo > $srcdir/mime-strings.output
+echo > mime-strings.output
 for f in mime-tag-unicode content-id-unicode mime-tag-string; do
-    echo $bin --list-with-mime-types $f.tnef >> $srcdir/mime-strings.output
-    $bin --list-with-mime-types $datadir/$f.tnef >> $srcdir/mime-strings.output 2>&1
+    echo $bin --list-with-mime-types $f.tnef >> mime-strings.output
+    $bin --list-with-mime-types $datadir/$f.tnef >> mime-strings.output 2>&1
 done
 check_test mime-strings

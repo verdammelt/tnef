@@ -9,9 +9,9 @@
 
 . $srcdir/../util.sh
 
-bin=$srcdir/../../src/tnef
+bin=$TNEF
 datadir=$srcdir/../files/datafiles
-work=$srcdir/use-path.dir
+work=use-path.dir
 extract=$work/a/b/extract
 
 cleanup() {
@@ -38,33 +38,33 @@ expect_no_file() {
 cleanup
 mkdir -p $extract/docs/up $extract/abs $extract/up $work/a/up $work/a/b/up
 
-echo > $srcdir/use-path.output
-echo $bin --list --use-paths use-paths.tnef >> $srcdir/use-path.output
-$bin --list --use-paths $datadir/use-paths.tnef >> $srcdir/use-path.output 2>&1
+echo > use-path.output
+echo $bin --list --use-paths use-paths.tnef >> use-path.output
+$bin --list --use-paths $datadir/use-paths.tnef >> use-path.output 2>&1
 
-$bin --use-paths -C $extract $datadir/use-paths.tnef >> $srcdir/use-path.output 2>&1
+$bin --use-paths -C $extract $datadir/use-paths.tnef >> use-path.output 2>&1
 expect_file $extract/docs/report.txt
 expect_file $extract/abs/absolute.txt
 
-echo >> $srcdir/use-path.output
-echo $bin --list --use-paths parent-paths.tnef >> $srcdir/use-path.output
-$bin --list --use-paths $datadir/parent-paths.tnef >> $srcdir/use-path.output 2>&1
+echo >> use-path.output
+echo $bin --list --use-paths parent-paths.tnef >> use-path.output
+$bin --list --use-paths $datadir/parent-paths.tnef >> use-path.output 2>&1
 
-$bin --use-paths -C $extract $datadir/parent-paths.tnef >> $srcdir/use-path.output 2>&1
+$bin --use-paths -C $extract $datadir/parent-paths.tnef >> use-path.output 2>&1
 expect_file $extract/up/escape.txt
 expect_file $extract/docs/up/middle.txt
 expect_no_file $work/a/up/escape.txt
 expect_no_file $work/a/b/up/middle.txt
 
-echo >> $srcdir/use-path.output
-echo $bin --list --use-paths --allow-absolute-paths parent-paths.tnef >> $srcdir/use-path.output
-$bin --list --use-paths --allow-absolute-paths $datadir/parent-paths.tnef >> $srcdir/use-path.output 2>&1
+echo >> use-path.output
+echo $bin --list --use-paths --allow-absolute-paths parent-paths.tnef >> use-path.output
+$bin --list --use-paths --allow-absolute-paths $datadir/parent-paths.tnef >> use-path.output 2>&1
 
-echo >> $srcdir/use-path.output
-echo $bin --list --use-paths --allow-parent-paths parent-paths.tnef >> $srcdir/use-path.output
-$bin --list --use-paths --allow-parent-paths $datadir/parent-paths.tnef >> $srcdir/use-path.output 2>&1
+echo >> use-path.output
+echo $bin --list --use-paths --allow-parent-paths parent-paths.tnef >> use-path.output
+$bin --list --use-paths --allow-parent-paths $datadir/parent-paths.tnef >> use-path.output 2>&1
 
-$bin --use-paths --allow-parent-paths -C $extract $datadir/parent-paths.tnef >> $srcdir/use-path.output 2>&1
+$bin --use-paths --allow-parent-paths -C $extract $datadir/parent-paths.tnef >> use-path.output 2>&1
 expect_file $work/a/up/escape.txt
 expect_file $work/a/b/up/middle.txt
 

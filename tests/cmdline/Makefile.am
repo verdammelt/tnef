@@ -32,5 +32,10 @@ TESTS		=	help.test version.test basic.test debug.test 	\
 
 XFAIL_TESTS	=	interactive.test
 
-CLEANFILES	=	*.output *.diff
+AM_TESTS_ENVIRONMENT	=	TNEF=$(top_builddir)/src/tnef; export TNEF;
+
+CLEANFILES	=	*.output *.diff AUTHORS AUTHORS.1 AUTHORS.2
+
+clean-local:
+	rm -rf test-dir *.dir
 

@@ -10,9 +10,9 @@
 
 . "$srcdir/../util.sh"
 
-bin="$srcdir/../../src/tnef"
+bin="$TNEF"
 input="$srcdir/../files/datafiles/no-body.tnef"
-output_dir="$srcdir/body-pref.dir"
+output_dir="body-pref.dir"
 
 cleanup () {
     rm -rf "$output_dir"
@@ -23,9 +23,9 @@ mkdir "$output_dir"
 
 for pref in r h t rh; do
     if ! "$bin" --directory "$output_dir" --save-body --body-pref=$pref \
-         "$input" > "$srcdir/body-pref.output" 2>&1; then
+         "$input" > "body-pref.output" 2>&1; then
         echo "--body-pref=$pref failed"
-        cat "$srcdir/body-pref.output"
+        cat "body-pref.output"
         cleanup
         exit 1
     fi

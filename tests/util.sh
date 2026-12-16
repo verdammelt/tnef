@@ -1,5 +1,9 @@
 #!/bin/sh
 
+# Tests run in the build directory: outputs, diffs and scratch files
+# are written there, while baselines and data files are read from
+# $srcdir.  $TNEF (set by the Makefile) is the tnef binary.
+
 # parameters:
 #   output
 #   baseline
@@ -12,8 +16,21 @@ check_test_full () {
     fi
 }
 
+# Rewrite the build-specific $TNEF and $srcdir paths in an output file
+# to the in-tree paths the baselines were recorded with.
+#
+# parameters:
+#   output
+normalize_paths () {
+    tnef_re=`echo "$TNEF" | sed -e 's/[]\/$*.^[]/\\\\&/g'`
+    srcdir_re=`echo "$srcdir/" | sed -e 's/[]\/$*.^[]/\\\\&/g'`
+    LC_ALL=C sed -e "s/$tnef_re/.\/..\/..\/src\/tnef/g" \
+        -e "s/$srcdir_re/.\//g" "$1" > "$1.tmp" && mv "$1.tmp" "$1"
+}
+
 check_test () {
-    check_test_full $srcdir/$1.output $srcdir/$1.baseline $srcdir/$1.diff
+    normalize_paths $1.output
+    check_test_full $1.output $srcdir/$1.baseline $1.diff
 }
 
 check_exists () {
@@ -25,5 +42,5 @@ check_exists () {
 
 check_file () {
     check_exists $1
-    check_test_full $1 $1.baseline $1.diff
+    check_test_full $1 $srcdir/$1.baseline $1.diff
 }

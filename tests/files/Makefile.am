@@ -8,7 +8,12 @@ TESTS		=	one-file.test rtf.test two-files.test 		\
 			illegal-file-name.test
 XFAIL_TESTS	=
 
-CLEANFILES	=	*.output *.diff *.dir
+AM_TESTS_ENVIRONMENT	=	TNEF=$(top_builddir)/src/tnef; export TNEF;
+
+CLEANFILES	=	*.output *.diff *.error
+
+clean-local:
+	rm -rf *.dir
 
 EXTRA_DIST	=	$(TESTS) file-util.sh
 

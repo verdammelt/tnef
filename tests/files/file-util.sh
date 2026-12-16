@@ -1,38 +1,39 @@
 #!/bin/sh
 
-tnef=$srcdir/../../src/tnef
-test=`echo $0 | sed -e 's/\(.*\)\..*/\1/' -e 's/^\.\///'`
+tnef=$TNEF
+test=`basename $0 .test`
 
 check_test_files () {
-    for f in `cat datafiles/$test.list`
+    for f in `cat $srcdir/datafiles/$test.list`
     do
-      check_test_full "$srcdir/$test.dir/$f"              \
+      check_test_full "$test.dir/$f"                      \
                       "$srcdir/baselines/$f.baseline"     \
-                      "$srcdir/$f.diff"
+                      "$f.diff"
     done
 }
 
 mktestdir () { 
-    mkdir $srcdir/$test.dir
+    mkdir $test.dir
 }
 
 cleanup () {
-    rm -rf $srcdir/$test.dir
+    rm -rf $test.dir
 }
 
 run_test () {
     check_exists $srcdir/datafiles/$test.tnef
     check_exists $srcdir/datafiles/$test.list
-    $tnef --debug --directory $srcdir/$test.dir \
+    $tnef --debug --directory ./$test.dir \
 	--save-body=$test-body $TEST_EXTRA_ARGS \
-        $srcdir/datafiles/$test.tnef > $srcdir/$test.output \
-	2> $srcdir/$test.error
-    if [ -f $srcdir/$test.error ]; then
-	cat $srcdir/$test.error >> $srcdir/$test.output
-	rm -f $srcdir/$test.error
+        $srcdir/datafiles/$test.tnef > $test.output \
+	2> $test.error
+    if [ -f $test.error ]; then
+	cat $test.error >> $test.output
+	rm -f $test.error
     fi
-    check_test_full $srcdir/$test.output                \
+    normalize_paths $test.output
+    check_test_full $test.output                        \
                     $srcdir/baselines/$test.baseline    \
-                    $srcdir/$test.diff
+                    $test.diff
     check_test_files
 }

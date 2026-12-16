@@ -1,14 +1,14 @@
 #!/bin/sh
 
 . $srcdir/../util.sh
-bin=$srcdir/../../src/tnef
+bin=$TNEF
 tnef_file=$srcdir/test.tnef
 
 do_tnef () {
     $bin $1 --debug --list $tnef_file > $$.out 2> $$.err
-    cat $$.out $$.err >> $srcdir/maxsize.output
+    cat $$.out $$.err >> maxsize.output
     rm -f $$.out $$.err
-    echo >> $srcdir/maxsize.output
+    echo >> maxsize.output
 }
 
 rm -f maxsize.output
