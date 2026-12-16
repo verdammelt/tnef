@@ -214,5 +214,5 @@ TNEF Key: 1422
 	#0 [len: 5] = '.dat'
 (MAPI) MAPI_RECORD_KEY <0ff9> [type: MAPI binary <0102>] [num_values = 1] = 
 	#0 [len: 16] = 0x56 0xce 0x05 0xbc 0x1f 0x9d 0xd3 0x11 0xa7 0xa6 0x00 0x08 0xc7 0x1b 0xca 0x8d 
-WRITING	|	allproductsmar2000.dat	|	./long-filename.dir/allproductsmar2000.dat
-WRITING	|	long-filename-body.rtf	|	./long-filename.dir/long-filename-body.rtf
+WRITING	|	allproductsmar2000.dat	|	long-filename.dir/allproductsmar2000.dat
+WRITING	|	long-filename-body.rtf	|	long-filename.dir/long-filename-body.rtf

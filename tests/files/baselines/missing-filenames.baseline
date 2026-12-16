@@ -156,7 +156,7 @@ TNEF Key: 601
 (MAPI) MAPI_RECORD_KEY <0ff9> [type: MAPI binary <0102>] [num_values = 1] = 
 	#0 [len: 16] = 0x45 0xf7 0xf3 0xe5 0x48 0xe0 0xd3 0x11 0xac 0x82 0x00 0x08 0xc7 0x07 0x21 0xaf 
 (ATTA) Attachment Rendering Data <9002> [type: byte <0006>] [len: 14] = 0x01 0x00 0xff 0xff 0xff 0xff 0x20 0x00 0x20 0x00 0x00 0x00 0x00 0x00
-WRITING	|	generpts.src	|	./missing-filenames.dir/generpts.src
+WRITING	|	generpts.src	|	missing-filenames.dir/generpts.src
 (ATTA) Attachment Creation Date <8012> [type: date <0003>] [len: 14] = Fri 2000/02/11 17:13:44
 (ATTA) Attachment Modification Date <8013> [type: date <0003>] [len: 14] = Fri 2000/02/11 17:13:44
 (ATTA) Attachment File Name <8010> [type: string <0001>] [len: 1] =''
@@ -187,7 +187,7 @@ WRITING	|	generpts.src	|	./missing-filenames.dir/generpts.src
 (MAPI) MAPI_RECORD_KEY <0ff9> [type: MAPI binary <0102>] [num_values = 1] = 
 	#0 [len: 16] = 0x46 0xf7 0xf3 0xe5 0x48 0xe0 0xd3 0x11 0xac 0x82 0x00 0x08 0xc7 0x07 0x21 0xaf 
 (ATTA) Attachment Rendering Data <9002> [type: byte <0006>] [len: 14] = 0x01 0x00 0xff 0xff 0xff 0xff 0x20 0x00 0x20 0x00 0x00 0x00 0x00 0x00
-WRITING	|	TechlibDEC99.doc	|	./missing-filenames.dir/TechlibDEC99.doc
+WRITING	|	TechlibDEC99.doc	|	missing-filenames.dir/TechlibDEC99.doc
 (ATTA) Attachment Creation Date <8012> [type: date <0003>] [len: 14] = Fri 2000/02/11 17:13:46
 (ATTA) Attachment Modification Date <8013> [type: date <0003>] [len: 14] = Fri 2000/02/11 17:13:46
 (ATTA) Attachment File Name <8010> [type: string <0001>] [len: 1] =''
@@ -218,7 +218,7 @@ WRITING	|	TechlibDEC99.doc	|	./missing-filenames.dir/TechlibDEC99.doc
 (MAPI) MAPI_RECORD_KEY <0ff9> [type: MAPI binary <0102>] [num_values = 1] = 
 	#0 [len: 16] = 0x47 0xf7 0xf3 0xe5 0x48 0xe0 0xd3 0x11 0xac 0x82 0x00 0x08 0xc7 0x07 0x21 0xaf 
 (ATTA) Attachment Rendering Data <9002> [type: byte <0006>] [len: 14] = 0x01 0x00 0xff 0xff 0xff 0xff 0x20 0x00 0x20 0x00 0x00 0x00 0x00 0x00
-WRITING	|	TechlibDEC99-JAN00.doc	|	./missing-filenames.dir/TechlibDEC99-JAN00.doc
+WRITING	|	TechlibDEC99-JAN00.doc	|	missing-filenames.dir/TechlibDEC99-JAN00.doc
 (ATTA) Attachment Creation Date <8012> [type: date <0003>] [len: 14] = Fri 2000/02/11 17:13:49
 (ATTA) Attachment Modification Date <8013> [type: date <0003>] [len: 14] = Fri 2000/02/11 17:13:49
 (ATTA) Attachment File Name <8010> [type: string <0001>] [len: 1] =''
@@ -248,5 +248,5 @@ WRITING	|	TechlibDEC99-JAN00.doc	|	./missing-filenames.dir/TechlibDEC99-JAN00.do
 	#0 [len: 17] = 'TechlibNOV99.doc'
 (MAPI) MAPI_RECORD_KEY <0ff9> [type: MAPI binary <0102>] [num_values = 1] = 
 	#0 [len: 16] = 0x48 0xf7 0xf3 0xe5 0x48 0xe0 0xd3 0x11 0xac 0x82 0x00 0x08 0xc7 0x07 0x21 0xaf 
-WRITING	|	TechlibNOV99.doc	|	./missing-filenames.dir/TechlibNOV99.doc
-WRITING	|	missing-filenames-body.rtf	|	./missing-filenames.dir/missing-filenames-body.rtf
+WRITING	|	TechlibNOV99.doc	|	missing-filenames.dir/TechlibNOV99.doc
+WRITING	|	missing-filenames-body.rtf	|	missing-filenames.dir/missing-filenames-body.rtf

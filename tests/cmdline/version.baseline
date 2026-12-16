@@ -1,4 +1,4 @@
-./../../src/tnef --version
+tnef --version
 tnef 1.5.0
 Copyright (C) 1999-2026 by Mark Simpson
 Copyright (C) 1997 by Thomas Boll (original code)
@@ -7,7 +7,7 @@ You may redistribute copies of tnef under the terms of the GNU General
 Public License.  For more information about these matters, see the file
 named COPYING.
 
-./../../src/tnef -V
+tnef -V
 tnef 1.5.0
 Copyright (C) 1999-2026 by Mark Simpson
 Copyright (C) 1997 by Thomas Boll (original code)

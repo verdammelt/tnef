@@ -23,7 +23,7 @@ cleanup () {
 run_test () {
     check_exists $srcdir/datafiles/$test.tnef
     check_exists $srcdir/datafiles/$test.list
-    $tnef --debug --directory ./$test.dir \
+    $tnef --debug --directory $test.dir \
 	--save-body=$test-body $TEST_EXTRA_ARGS \
         $srcdir/datafiles/$test.tnef > $test.output \
 	2> $test.error

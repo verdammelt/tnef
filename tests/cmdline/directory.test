@@ -4,28 +4,28 @@
 
 bin=$TNEF
 tnef_file=$srcdir/test.tnef
-dir=./test-dir
+dir=test-dir
 
 cleanup() {
-    rm -rf ./test-dir
+    rm -rf test-dir
 }
 
 cleanup
-mkdir ./test-dir
+mkdir test-dir
 
-echo $bin -C ./test-dir $tnef_file > directory.output 
-$bin -C ./test-dir $tnef_file >> directory.output 2>&1
-if [ ! -f ./test-dir/AUTHORS ]; then
+echo $bin -C test-dir $tnef_file > directory.output 
+$bin -C test-dir $tnef_file >> directory.output 2>&1
+if [ ! -f test-dir/AUTHORS ]; then
     echo "AUTHORS file missing.  Test failed."
     exit 1
 fi
 cleanup
-mkdir ./test-dir
+mkdir test-dir
 
 echo >> directory.output
-echo $bin --directory ./test-dir $tnef_file >> directory.output
-$bin --directory ./test-dir $tnef_file >> directory.output 2>&1
-if [ ! -f ./test-dir/AUTHORS ]; then
+echo $bin --directory test-dir $tnef_file >> directory.output
+$bin --directory test-dir $tnef_file >> directory.output 2>&1
+if [ ! -f test-dir/AUTHORS ]; then
     echo "AUTHORS file missing.  Test failed."
     exit 1
 fi

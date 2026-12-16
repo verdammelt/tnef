@@ -16,16 +16,21 @@ check_test_full () {
     fi
 }
 
-# Rewrite the build-specific $TNEF and $srcdir paths in an output file
-# to the in-tree paths the baselines were recorded with.
+# Rewrite the build-specific paths in an output file so baselines do
+# not depend on the build layout: $TNEF becomes 'tnef' and the $srcdir/
+# prefix is removed.  Only paths at the start of a word are rewritten,
+# so a $srcdir of '.' leaves paths like 'docs/./up' alone.
 #
 # parameters:
 #   output
 normalize_paths () {
-    tnef_re=`echo "$TNEF" | sed -e 's/[]\/$*.^[]/\\\\&/g'`
-    srcdir_re=`echo "$srcdir/" | sed -e 's/[]\/$*.^[]/\\\\&/g'`
-    if LC_ALL=C sed -e "s/$tnef_re/.\/..\/..\/src\/tnef/g" \
-        -e "s/$srcdir_re/.\//g" "$1" > "$1.tmp"; then
+    tnef_re=`echo "$TNEF" | LC_ALL=C sed -e 's/[]\/$*.^[]/\\\\&/g'`
+    srcdir_re=`echo "$srcdir/" | LC_ALL=C sed -e 's/[]\/$*.^[]/\\\\&/g'`
+    start='\([^A-Za-z0-9._\/-]\)'
+    if LC_ALL=C sed -e "s/^$tnef_re/tnef/" \
+        -e "s/$start$tnef_re/\\1tnef/g" \
+        -e "s/^$srcdir_re//" \
+        -e "s/$start$srcdir_re/\\1/g" "$1" > "$1.tmp"; then
         mv "$1.tmp" "$1"
     else
         rm -f "$1.tmp"
