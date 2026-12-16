@@ -24,8 +24,14 @@ check_test_full () {
 normalize_paths () {
     tnef_re=`echo "$TNEF" | sed -e 's/[]\/$*.^[]/\\\\&/g'`
     srcdir_re=`echo "$srcdir/" | sed -e 's/[]\/$*.^[]/\\\\&/g'`
-    LC_ALL=C sed -e "s/$tnef_re/.\/..\/..\/src\/tnef/g" \
-        -e "s/$srcdir_re/.\//g" "$1" > "$1.tmp" && mv "$1.tmp" "$1"
+    if LC_ALL=C sed -e "s/$tnef_re/.\/..\/..\/src\/tnef/g" \
+        -e "s/$srcdir_re/.\//g" "$1" > "$1.tmp"; then
+        mv "$1.tmp" "$1"
+    else
+        rm -f "$1.tmp"
+        echo "Could not normalize paths in $1.  Test Failed!"
+        exit 1
+    fi
 }
 
 check_test () {
